@@ -91,7 +91,7 @@ Never guess a type or a field: an unknown one fails the release of every plugin.
 
 The builder runs the same check on each workflow as when its own agent saves one, then the plugin rules above. One error in one workflow fails the release of every plugin in the marketplace. The message names the file, line and column.
 
-`pnpm lint` runs the same check. When it warns `workflow/engine-skipped`, the catalog was unreachable: connect to the network and lint again.
+`pnpm lint` runs the same check.
 
 ## What a project gets
 
