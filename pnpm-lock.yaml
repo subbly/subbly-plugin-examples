@@ -15,8 +15,8 @@ importers:
         specifier: ^8.0.3
         version: 8.0.3
       '@subbly/plugins-cli':
-        specifier: ~0.0.1
-        version: 0.0.1
+        specifier: ~0.0.2
+        version: 0.0.2
       eslint:
         specifier: ^10.8.1
         version: 10.8.1
@@ -85,8 +85,8 @@ packages:
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
 
-  '@subbly/plugins-cli@0.0.1':
-    resolution: {integrity: sha512-IPSJQk9H2PG2SysWcJ27Sj/LR7oteqBGZ7ZiBL1Apfsf6IYzQr7arfN2j0zDefghSdA9/uJNW0exKTw803k6gQ==}
+  '@subbly/plugins-cli@0.0.2':
+    resolution: {integrity: sha512-/oKqsPybJD7Uv1rMbCtVvns7bzAExXakX/0/urN7CwLYk8sM/wIDlpUKRyIlHjsVeXl+PA+FYG5d5HSt0C/LjQ==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -597,7 +597,7 @@ snapshots:
 
   '@humanwhocodes/retry@0.4.3': {}
 
-  '@subbly/plugins-cli@0.0.1': {}
+  '@subbly/plugins-cli@0.0.2': {}
 
   '@types/debug@4.1.13':
     dependencies:
