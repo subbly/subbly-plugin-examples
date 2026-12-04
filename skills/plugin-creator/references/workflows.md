@@ -80,13 +80,20 @@ Read the one your task needs. They are the builder's own workflow references, wi
 | Sending email | [workflow/emails.md](workflow/emails.md) |
 | State between runs | [workflow/memory.md](workflow/memory.md) |
 
-A package node or trigger, such as `subbly.order.get`, takes the input its package declares, and this skill does not list them. For a workflow that uses one, ask the agent in the builder to build and test it in a test project, then copy its folder here and apply the Keys rules.
+A package node or trigger, such as `subbly.order.get`, takes the input its package declares. The CLI reads them from the builder's catalog:
+
+1. **Find the node.** Run `npx subbly-plugins nodes search <words>`, such as `nodes search subscription cancel`. `npx subbly-plugins packages` lists the packages. Done when you have the type of each trigger and node the workflow needs.
+2. **Read its contract.** Run `npx subbly-plugins nodes show <type>`. It prints the input, the output and, for a trigger, the payload with a sample. Done when each input field you write is in the contract.
+
+Never guess a type or a field: an unknown one fails the release of every plugin.
 
 ## What the release checks
 
 The builder runs the same check on each workflow as when its own agent saves one, then the plugin rules above. One error in one workflow fails the release of every plugin in the marketplace. The message names the file, line and column.
 
-The linter checks the folder layout, the code node files and the keys. It does not run the full check, so a clean lint is not yet a release. To be sure, upload the plugin to a test shop.
+`pnpm lint` runs the same check on each workflow, with the node contracts from the builder's catalog, then the plugin rules. So a lint with 0 errors passes the release check, with one exception: the warning `workflow/engine-skipped` means the check did not run, because the catalog was unreachable. Connect to the network and lint again.
+
+Lint does not run the workflow. A test run in a test shop shows what each node returns with real data.
 
 ## What a project gets
 
