@@ -71,4 +71,4 @@ Prune line by line:
 - An agent or workflow body carries all project knowledge it needs, or names the skill to load.
 - Nothing restates a file or command the agent can read itself.
 - Every line still bears on the task. Branch-specific material lives in `references/`. `instructions.md` holds only every-turn rules.
-- `pnpm lint` passes with 0 errors.
+- `pnpm lint` passes with 0 errors and shows no `content/todo` warning.

@@ -52,4 +52,4 @@ A name under `connectors` that `mcp.json` does not define fails the release.
 
 ## Renames
 
-Never rename a released connector. The builder removes the old connector and its stored OAuth credentials, and every user must connect again. The prefix rule and the other silent traps: `references/names-and-collisions.md`.
+Keep a released connector's name: a rename drops every user's credentials. Details and the other silent traps: `references/names-and-collisions.md`.
