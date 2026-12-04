@@ -126,15 +126,3 @@ npx skills add subbly/subbly-plugin-examples --skill plugin-creator
 ```
 
 Add `-a claude-code -a cursor -a codex` to pick agents, or `-g` to install it globally. A plain git URL works too, so a self-hosted remote is fine.
-
-## Update the CLI
-
-`@subbly/plugins-cli` holds the linter, the scaffold and the marketplace schema. Run `pnpm update @subbly/plugins-cli` to get new rules and templates.
-
-It was `@subbly/plugin-lint`. To move an older marketplace:
-
-1. In `package.json`, replace `@subbly/plugin-lint` with `@subbly/plugins-cli`.
-2. In `eslint.config.mjs`, import from `@subbly/plugins-cli/eslint`.
-3. Run `pnpm install`.
-
-The `subbly-plugin-lint` command still works. It runs `subbly-plugins lint`.

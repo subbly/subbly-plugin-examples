@@ -9,10 +9,12 @@ A plugin is a directory in `plugins/<slug>/`. It gives the builder skills, agent
 
 The builder reads all plugins in one refresh, all-or-nothing. One error in one plugin stops the release of all plugins. `pnpm lint` runs the same check offline.
 
+Write plugin files with `subbly-plugins` or by editing the file itself. Write no helper scripts to generate or patch them.
+
 ## Set up the repo
 
 - **No `marketplace.json` yet:** run `npx @subbly/plugins-cli init`, then `pnpm install`. This makes the marketplace and its git repo.
-- **A marketplace without the CLI:** run `pnpm add -D @subbly/plugins-cli`. It replaces the older `@subbly/plugin-lint`.
+- **A marketplace without the CLI:** run `pnpm add -D @subbly/plugins-cli`.
 
 Done when `pnpm lint` runs.
 

@@ -1,6 +1,6 @@
 import json from '@eslint/json'
 import markdown from '@eslint/markdown'
-import subbly from '@subbly/plugin-lint/eslint'
+import subbly from '@subbly/plugins-cli/eslint'
 
 const gate = {
   'subbly/errors': 'error',
