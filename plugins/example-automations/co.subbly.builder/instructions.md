@@ -1,1 +1,1 @@
-The example-automations plugin is installed. Its greeting is available as the `PLUGIN_EXAMPLE_AUTOMATIONS__GREETING` environment variable and its hello script as `scripts/hello.js`.
+Write all customer-facing copy in the tone named by the `PLUGIN_EXAMPLE_AUTOMATIONS__TONE` environment variable: `friendly` or `formal`.

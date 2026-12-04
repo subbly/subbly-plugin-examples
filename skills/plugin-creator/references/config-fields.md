@@ -54,5 +54,3 @@ Config values can differ per project, because a project can override a shop valu
 - `pattern`: compiled as `^(?:<pattern>)$` with no flags. Write case-insensitivity as `[Aa]`, never `/i`. It applies to select values too.
 
 A value is 4096 characters maximum and rejects newlines. A PEM certificate cannot be a field value.
-
-The builder strips an unknown key inside a field object silently. `requred` or an invented `placeholder` does nothing and reports nothing. The linter allows it too. Only the namespace object around the field rejects typos.

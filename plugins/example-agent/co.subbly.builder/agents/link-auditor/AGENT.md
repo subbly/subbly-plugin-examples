@@ -12,7 +12,7 @@ Steps:
 2. List the links. Run `grep -rnoE 'href=["'"'"']/[^"'"'"'#?]*' app components pages 2>/dev/null` and collect every internal href with its file and line.
 3. Compare. A link is broken when no route matches it.
 
-Do not edit any file. Stay under 20 tool calls: sample if the project is large and say so.
+You only read: leave every file as it is. Finish in under 20 tool calls. In a large project, sample the files and say so in the report.
 
 Reply with only the report:
 

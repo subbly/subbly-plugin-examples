@@ -4,6 +4,17 @@ Subbly Builder is the AI agent that works inside a Subbly shop's project. A plug
 
 This repo is a working marketplace of examples. Each plugin is a complete, lint-clean [Agent Plugins v1.0.0](https://agent-plugins.org) package you can copy to start your own. The standard covers the manifest and the skills, so other agent clients can read those parts. Everything Subbly-specific sits in one namespace and other clients ignore it.
 
+## Quick start
+
+```bash
+npx @subbly/plugins-cli init acme-market   # a new git repo with the marketplace skeleton
+cd acme-market
+pnpm install                               # tooling, plus the pre-commit lint hook
+pnpm skill                                 # the plugin-creator skill for your coding agent
+```
+
+Then ask your agent for a plugin, or run `pnpm plugins new <slug>` yourself. When the first plugin is ready, push the repo to a remote and point Subbly at it. [Start your own marketplace](#start-your-own-marketplace) has each step in detail.
+
 ## What a plugin can contain
 
 - **Skill**: a procedure or reference the agent loads by itself when a task matches the skill's description.
@@ -35,23 +46,83 @@ This repo is a working marketplace of examples. Each plugin is a complete, lint-
 
 ## Start your own marketplace
 
-1. **Fork this repo.** It is already a working marketplace: `marketplace.json`, the lint setup and the example plugins come with it. Point Subbly at your fork.
-2. **Install and lint.** `pnpm install`, then `pnpm lint`. Zero errors is the release gate.
-3. **Install the guide.** The `plugin-creator` skill tells your agent how to write a plugin. See below.
-4. **Copy the closest example** to `plugins/<your-slug>/` and set `name` in its `plugin.json` to the same slug. Slugs are claimed once for the whole platform, so never ship `example-*`, and vendor-prefix a generic name.
-5. **List it in `marketplace.json`** and drop the example entries and directories you do not need. An unlisted plugin never ships.
-6. **Release.** Bump `version` in `marketplace.json` and merge to `main`. The bump is the only release trigger. That one version covers every plugin in the repo; a `version` inside `plugin.json` is ignored.
+You need Node 22 or later and pnpm. A marketplace is a git repo that Subbly reads, so push it to a remote Subbly can reach.
+
+### 1. Create the repo
+
+The [`@subbly/plugins-cli`](https://www.npmjs.com/package/@subbly/plugins-cli) package starts a git repo on `main` and writes an empty marketplace with the tooling already wired:
+
+```bash
+npx @subbly/plugins-cli init acme-market
+cd acme-market
+pnpm install
+```
+
+`init` writes:
+
+| File | Job |
+| --- | --- |
+| `marketplace.json` | Lists your plugins and carries the release version. |
+| `package.json` | The CLI, ESLint and the `pnpm` scripts below. |
+| `eslint.config.mjs`, `.vscode/` | The release gate inline in the editor. |
+| `.githooks/pre-commit` | Blocks a commit that fails the gate. `pnpm install` turns it on. |
+| `.github/workflows/lint.yml` | Runs the gate on each pull request. |
+| `AGENTS.md`, `CLAUDE.md` | Tell your coding agent to use the CLI and the `plugin-creator` skill. |
+
+The marketplace slug comes from the directory name. Pass `--slug <slug>` to choose another, or `--no-git-init` to skip git. To add the skeleton to a repo you already have, run `npx @subbly/plugins-cli init` inside it. It keeps the files that exist.
+
+### 2. Install the plugin-creator skill
+
+```bash
+pnpm skill
+```
+
+This installs the `plugin-creator` skill. See [The plugin-creator skill](#the-plugin-creator-skill) below.
+
+### 3. Add a plugin
+
+```bash
+pnpm plugins new acme-notes --name "Acme notes"
+```
+
+This creates `plugins/acme-notes/` with a `plugin.json` and one skill, and lists the plugin in `marketplace.json`. Slugs are claimed once for the whole platform, so put your company in front of a generic name, never ship `example-*`, and never rename a released plugin.
+
+### 4. Add content
+
+```bash
+pnpm plugins add skill acme-notes summarize
+pnpm plugins add connector acme-notes acme --url https://mcp.acme.com/mcp --oauth
+```
+
+`pnpm plugins help` lists every content type and its options. Each command writes the files at the paths the builder reads and edits `plugin.json` and `mcp.json` for you. It refuses what the release would reject and never overwrites a file.
+
+Each placeholder in the new files says TODO. Replace them all with real text. The examples in this repo show what good content looks like.
+
+### 5. Check
+
+```bash
+pnpm lint          # zero errors is the release gate
+pnpm lint:strict   # warnings fail too, and so does each TODO that is left
+```
+
+### 6. Release
+
+```bash
+pnpm plugins release   # patch; or minor, major, or an exact X.Y.Z
+```
+
+Commit the bump and merge to `main`. The bump in `marketplace.json` is the only release trigger, and it releases every plugin in the repo. A `version` inside `plugin.json` is ignored.
+
+### Or fork this repo
+
+To start from the examples instead, fork this repo, then remove the `example-*` plugins you do not need from `plugins/` and from `marketplace.json`. Copy the closest example to `plugins/<your-slug>/` and set `name` in its `plugin.json` to the same slug. The CLI works here too: `npx subbly-plugins new <slug>`.
 
 ### The plugin-creator skill
 
-The skill in `skills/plugin-creator/` is the full guide: every entity, every manifest key, the naming rules and the traps the linter cannot catch. Install it into your agent with the [skills](https://skills.sh) CLI:
+The skill in `skills/plugin-creator/` is the full guide: every entity, every manifest key, the naming rules and the traps the linter cannot catch. Install it into your agent with the [skills](https://skills.sh) CLI (`pnpm skill` in a marketplace made by `init` runs the same command):
 
 ```bash
 npx skills add subbly/subbly-plugin-examples --skill plugin-creator
 ```
 
 Add `-a claude-code -a cursor -a codex` to pick agents, or `-g` to install it globally. A plain git URL works too, so a self-hosted remote is fine.
-
-## Update the linter
-
-This repo only consumes `@subbly/plugin-lint`. Bump its version in `package.json` and run `pnpm install` to pick up a new release.

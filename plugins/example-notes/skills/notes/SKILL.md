@@ -5,4 +5,4 @@ description: Keep a running NOTES.md in the project root with short dated entrie
 
 # Notes
 
-When asked to note something down, append a one-line entry to `NOTES.md` in the project root, prefixed with the current date as `YYYY-MM-DD`. Create the file if it does not exist. Never rewrite or delete existing entries.
+Append a one-line entry to `NOTES.md` in the project root, with the current date as `YYYY-MM-DD` in front. Create the file when it does not exist. Only append: existing entries stay as they are. Done when the new line is the last line of the file.

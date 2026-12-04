@@ -6,12 +6,12 @@
   "description": "Example Subbly marketplace plugins. Tooling only: no plugin ships from this package.",
   "scripts": {
     "lint": "eslint .",
-    "lint:strict": "subbly-plugin-lint --strict"
+    "lint:strict": "subbly-plugins lint --strict"
   },
   "devDependencies": {
     "@eslint/json": "^2.0.1",
     "@eslint/markdown": "^8.0.3",
-    "@subbly/plugin-lint": "^0.0.11",
+    "@subbly/plugins-cli": "~0.0.1",
     "eslint": "^10.8.1"
   },
   "engines": {

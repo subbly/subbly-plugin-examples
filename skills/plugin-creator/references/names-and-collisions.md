@@ -4,7 +4,7 @@ Most name clashes fail loudly. The linter or the release names the clash and sto
 
 ## Runtime namespacing
 
-Skills and agents run as `<plugin-slug>:<name>`. The builder adds the prefix. Never write it yourself.
+Skills and agents run as `<plugin-slug>:<name>`. Write the bare name: the builder adds the prefix.
 
 Colons are not permitted in those names. Each runtime name holds exactly one colon. This stops a plugin from naming a skill `other-plugin:greet` to impersonate another plugin. Config vars use the same rule with `__`.
 
@@ -12,7 +12,7 @@ Names are case-sensitive: `my_skill`, `my-skill`, `Deploy` and `deploy` are four
 
 ## Traps
 
-**1. Connector names get the plugin prefix.** The builder addresses each connector as `<plugin-slug>__<name>`, with slug hyphens turned into underscores. Plugin `alpha` with server `api` is `alpha__api`. Your slug is unique across all marketplaces, so the address is unique. Clashes with other plugins cannot occur. Never add the prefix yourself. The linter warns, because the builder would add it twice. Use the vendor name (`stripe`, `contentful`) and its official URL.
+**1. Connector names get the plugin prefix.** The builder addresses each connector as `<plugin-slug>__<name>`, with slug hyphens turned into underscores. Plugin `alpha` with server `api` is `alpha__api`. Your slug is unique across all marketplaces, so the address is unique. Clashes with other plugins cannot occur. Write the bare name: the builder adds the prefix, so a written one appears twice, and the linter warns. Use the vendor name (`stripe`, `contentful`) and its official URL.
 
 **2. A connector rename between versions destroys its credentials.** The builder removes the old connector and its stored OAuth credentials. Each user on that plugin must connect again.
 
