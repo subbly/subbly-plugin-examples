@@ -7,7 +7,7 @@ description: Create and change Subbly marketplace plugins. Use when the user ask
 
 A plugin is a directory in `plugins/<slug>/`. It gives the builder skills, agents, tools, scripts, workflows and config fields. `marketplace.json` lists each plugin, and an unlisted plugin never ships. Working examples of each content type are in the [subbly-plugin-examples](https://github.com/subbly/subbly-plugin-examples) repo.
 
-The builder reads all plugins in one refresh, all-or-nothing. One error in one plugin stops the release of all plugins. `pnpm lint` runs the same check, workflows included.
+The builder reads all plugins in one refresh, all-or-nothing. One error in one plugin stops the release of all plugins. `pnpm lint` runs the same check.
 
 Write plugin files with `subbly-plugins` or by editing the file itself. Write no helper scripts to generate or patch them.
 
