@@ -10,7 +10,7 @@
     {
       "id": "greeting",
       "type": "code",
-      "env": ["PLUGIN_SHOP_EXAMPLE_AUTOMATIONS__GREETING", "PLUGIN_SHOP_EXAMPLE_AUTOMATIONS__TONE"]
+      "env": ["PLUGIN_EXAMPLE_AUTOMATIONS__GREETING", "PLUGIN_EXAMPLE_AUTOMATIONS__TONE"]
     }
   ],
   "edges": [
