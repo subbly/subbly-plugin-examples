@@ -15,8 +15,8 @@ importers:
         specifier: ^8.0.3
         version: 8.0.3
       '@subbly/plugins-cli':
-        specifier: ~0.0.3
-        version: 0.0.3
+        specifier: ~0.0.4
+        version: 0.0.4
       eslint:
         specifier: ^10.8.1
         version: 10.8.1
@@ -246,8 +246,8 @@ packages:
     engines: {node: '>=22.19.0'}
     hasBin: true
 
-  '@subbly/plugins-cli@0.0.3':
-    resolution: {integrity: sha512-XbKByBg0YCRjDb4WvtvCEjiycWdXSTHzMmIyqYxaklyaf7T3rl+kHHSOvQhNS8y1ODNxvvnvRUCrG79VReWWrA==}
+  '@subbly/plugins-cli@0.0.4':
+    resolution: {integrity: sha512-2gis/QycDrHdjlGUdxzeJbIHUxXdVGtomgdLGQ+FL/3+On6P69wk7tdaktZnv3uM5NvJuKecBinU/GA33EUQ5w==}
     engines: {node: '>=22.19.0'}
     hasBin: true
 
@@ -845,7 +845,7 @@ snapshots:
     dependencies:
       esbuild: 0.28.2
 
-  '@subbly/plugins-cli@0.0.3':
+  '@subbly/plugins-cli@0.0.4':
     dependencies:
       '@subbly/cli': 0.0.2
 
