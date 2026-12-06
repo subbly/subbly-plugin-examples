@@ -15,7 +15,7 @@ workflows/<slug>/
 
 - The folder is the declaration. `plugin.json` lists nothing about workflows, and a `workflows` key there fails the release.
 - The folder name is the slug: 1-64 lowercase alphanumerics with single `-` separators.
-- The builder stores the workflow as `<plugin-slug>__<slug>`. That full slug is at most 64 characters. A shop marketplace adds `shop-` to the plugin slug, so count it.
+- The builder stores the workflow as `<plugin-slug>__<slug>`. That full slug is at most 64 characters.
 - A file directly inside `workflows/` fails the release. So does a `package.json` in a workflow folder: code nodes use `fetch` and the platform libraries only.
 
 ## workflow.json
@@ -56,9 +56,8 @@ export const run = async (results, ctx) => {
 A plugin workflow uses only what the plugin itself ships.
 
 - `env` holds only the plugin's own config fields, by their variable name `PLUGIN_<SLUG>__<KEY>` (see `references/config-fields.md`). A key with no field in `plugin.json` fails the release.
-- A node's `credential` names only a connector of the plugin's own `mcp.json`, as `<plugin-slug>__<server>`.
+- A node's `credential` names only a connector of the plugin's own `mcp.json`, as `<plugin-slug>__<server>`, with slug hyphens turned into underscores: plugin `acme-kit` with server `crm` is `acme_kit__crm`.
 - A `credentials` block in `workflow.json` fails the release. It declares a key the merchant brings, and a plugin workflow has none.
-- In a shop marketplace the plugin slug is `shop-<slug>`, so the variable is `PLUGIN_SHOP_<SLUG>__<KEY>`. The linter accepts both forms. The builder accepts only the form of the marketplace that releases it.
 
 ## Fixtures
 
