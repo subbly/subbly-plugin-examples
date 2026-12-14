@@ -20,16 +20,16 @@
 
 ## core.webhook
 
-`{ "type": "core.webhook", "input": { "verification": { "strategy": "standard_webhooks", "key": { "credential": "orders_hook" } } }, "shape": { "type": "object" } }`
+`{ "type": "core.webhook", "input": { "verification": { "signature": { "in": { "header": "x-signature", "prefix": "sha256=" } }, "key": { "env": "PLUGIN_EXAMPLE__WEBHOOK_SECRET" } } }, "shape": { "type": "object" } }`
 
 - Payload: `{ body, headers, query }`. `shape`, a JSON Schema of the request body, types `body`; without it, `body` is `unknown`.
 - Each project gets its own capability URL at install, shown on the workflow page. A delivery to a disabled or unpublished workflow starts nothing and is counted as skipped.
 - `input.bodyLimit`: the body cap in bytes, 1 MB by default, up to 10 MB.
-- `input.verification.strategy`:
-  - `url`: the capability URL is the only check.
-  - `standard_webhooks`: the Standard Webhooks headers. When the user's own developer writes the sender, use this one.
-  - `hmac` or `ecdsa`: a signature in the header that `header` names. Optional: `algorithm` (`sha256` by default; `hmac` also takes `sha1` and `sha512`, `ecdsa` `sha384` and `sha512`), `encoding` (`hex` or `base64`; `hex` by default for `hmac`, `base64` for `ecdsa`), `prefix` (the text before the signature, such as `sha256=`), `payload` (the signed text, `{body}` by default, with `{timestamp}` for the timestamp), and `timestamp: { header, tolerance }` (the timestamp's header, and how many seconds off it can be, 300 by default).
-- `input.verification.key`, on every strategy except `url`, says where the key is, never the value. In a plugin workflow it names a field of the plugin's own connector: `{ "credential": "<plugin-slug>__<server>", "field": "WEBHOOK_SECRET" }`. With hooks, it can be a key the workflow owns, `{ "credential": "sender_key" }` with no field: `subscribe` or `handshake` fills it with the secret the sender issues.
+- `input.verification` is exactly one of `signature` or `jwt`, plus `key`; without it, the capability URL is the only check. Copy the sender's scheme from its docs, and read every field with `npx subbly-plugins nodes show core.webhook`. A failed check starts no run and counts as skipped. `save` warns on the old `strategy` shape and shows its replacement.
+  - `signature`: `in` is the header or query parameter that holds it; `values` are the other parts the sender signs (a `timestamp` is checked for age, an `id` makes a resent delivery run once); `signs` is the signed text, such as `{timestamp}.{body}`.
+  - `jwt`: a signed token in `in`. It must carry `exp`, and `claims` must match exactly.
+  - Standard Webhooks, for a sender the user's own developer writes: `{ "signature": { "in": { "header": "webhook-signature", "prefix": "v1,", "separator": " " }, "values": { "id": { "header": "webhook-id" }, "timestamp": { "header": "webhook-timestamp" } }, "signs": "{id}.{timestamp}.{body}", "encoding": "base64" }, "key": { "credential": "orders_hook", "prefix": "whsec_", "encoding": "base64" } }`
+- `input.verification.key` says where the key is, never the value. In a plugin workflow it is `{ "env": "PLUGIN_<SLUG>__<KEY>" }`, one of the plugin's own fields, or a field of the plugin's own connector: `{ "credential": "<plugin-slug>__<server>", "field": "WEBHOOK_SECRET" }`. With hooks, it can be a key the workflow owns, `{ "credential": "sender_key" }` with no field: `subscribe` or `handshake` fills it with the secret the sender issues.
 
 ### Hooks
 
