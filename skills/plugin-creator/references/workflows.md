@@ -10,6 +10,7 @@ A workflow is a graph the builder runs with no user present: one trigger, then n
 workflows/<slug>/
    workflow.json           the graph
    nodes/<id>.js           one file per code node
+   hooks/<name>.js         optional, the webhook hooks of a core.webhook trigger
    fixtures/<name>.json    optional, sample trigger payloads
 ```
 
@@ -51,12 +52,16 @@ export const run = async (results, ctx) => {
 - `hosts` lists each host name its `fetch` calls, like `api.example.com`.
 - `env` lists each variable `ctx.env` holds.
 
+## Webhook hooks
+
+When the sender has an API to register webhook endpoints, or checks the address before it sends events, give the `core.webhook` trigger hooks, so the merchant pastes nothing. Read [workflow/triggers.md](workflow/triggers.md#hooks) before you write one.
+
 ## Keys
 
 A plugin workflow uses only what the plugin itself ships.
 
-- `env` holds only the plugin's own config fields, by their variable name `PLUGIN_<SLUG>__<KEY>` (see `references/config-fields.md`). A key with no field in `plugin.json` fails the release.
-- A node's `credential` names only a connector of the plugin's own `mcp.json`, as `<plugin-slug>__<server>`, with slug hyphens turned into underscores: plugin `acme-kit` with server `crm` is `acme_kit__crm`.
+- `env`, on a code node or a hook, holds only the plugin's own config fields, by their variable name `PLUGIN_<SLUG>__<KEY>` (see `references/config-fields.md`). A key with no field in `plugin.json` fails the release.
+- A node's or a hook's `credential` names only a connector of the plugin's own `mcp.json`, as `<plugin-slug>__<server>`, with slug hyphens turned into underscores: plugin `acme-kit` with server `crm` is `acme_kit__crm`.
 - A `credentials` block in `workflow.json` fails the release. It declares a key the merchant brings, and a plugin workflow has none.
 
 ## Fixtures
