@@ -25,7 +25,7 @@
 - Payload: `{ body, headers, query }`. `shape`, a JSON Schema of the request body, types `body`; without it, `body` is `unknown`.
 - Each project gets its own capability URL at install, shown on the workflow page. A delivery to a disabled or unpublished workflow starts nothing and is counted as skipped.
 - `input.bodyLimit`: the body cap in bytes, 1 MB by default, up to 10 MB.
-- `input.verification` is exactly one of `signature` or `jwt`, plus `key`; without it, the capability URL is the only check. Copy the sender's scheme from its docs, and read every field with `npx subbly-plugins nodes show core.webhook`. A failed check starts no run and counts as skipped. `save` warns on the old `strategy` shape and shows its replacement.
+- `input.verification` is exactly one of `signature` or `jwt`, plus `key`; without it, the capability URL is the only check. Copy the sender's scheme from its docs, and read every field with `npx subbly-plugins nodes show core.webhook`. A failed check starts no run and counts as skipped.
   - `signature`: `in` is the header or query parameter that holds it; `values` are the other parts the sender signs (a `timestamp` is checked for age, an `id` makes a resent delivery run once); `signs` is the signed text, such as `{timestamp}.{body}`.
   - `jwt`: a signed token in `in`. It must carry `exp`, and `claims` must match exactly.
   - Standard Webhooks, for a sender the user's own developer writes: `{ "signature": { "in": { "header": "webhook-signature", "prefix": "v1,", "separator": " " }, "values": { "id": { "header": "webhook-id" }, "timestamp": { "header": "webhook-timestamp" } }, "signs": "{id}.{timestamp}.{body}", "encoding": "base64" }, "key": { "credential": "orders_hook", "prefix": "whsec_", "encoding": "base64" } }`
