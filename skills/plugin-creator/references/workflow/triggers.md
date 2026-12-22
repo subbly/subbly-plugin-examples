@@ -17,7 +17,7 @@
 - `input.timezone`: an IANA timezone, the shop's timezone by default.
 - Prefer an event trigger; otherwise, pick the slowest schedule that does the job.
 - A scheduled sync reads only what changed since its last run: [memory.md](memory.md).
-- A cron has no year: start a one-off with a `core.switch` on the year of `scheduled_at`.
+- A cron has no year: start a one-off with a `core.switch` on the year of `scheduled_at` in the schedule's timezone.
 - Payload: `{ scheduled_at, fired_at, timezone, missed }`, both times in UTC.
 - The first tick is the next occurrence after publish. A tick during a live run is skipped. Missed ticks collapse into one late tick, with `missed` counting them.
 

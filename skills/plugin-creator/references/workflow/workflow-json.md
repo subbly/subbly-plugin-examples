@@ -24,7 +24,7 @@ Write a core entry as [core-nodes.md](core-nodes.md) or [triggers.md](triggers.m
 - An edge is `{ "from", "to" }`, plus `"output"` naming the case it leaves a `core.switch` on. Several edges out of one node run in parallel.
 - `shape` is a JSON Schema for what the engine cannot know, such as a webhook body.
 - `"onFailure": "<node id>"` names a node with no edges that runs once when the run fails. It sees `results.error` (`{ reason, node_key, message }`) and `results.run_id`, and never retries.
-- Set `onFailure` when the workflow has side effects. Only a code node can read these two values, so for an email name the send node itself, with fixed text. Do not suggest a rerun in it: a rerun repeats every side effect.
+- Set `onFailure` when the workflow has side effects. Only a code node can read these two values. For an email, name the send node itself: it can read `results.trigger`, so name the record in it. Do not suggest a rerun in it: a rerun repeats every side effect.
 - `packages` holds one caret range per package; `core` takes none. The release check adds a missing pin.
 
 ## Expressions

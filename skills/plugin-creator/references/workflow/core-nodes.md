@@ -39,10 +39,10 @@ The engine ships these nodes. Write them from this page. Each node takes `id`, `
 - The body ends in exactly one node, the one with no edge out. The loop's output is that node's output for each element, in order.
 - `concurrency`: 1 to 10 elements at once, 1 by default. Set it from the provider's rate limit: [size.md](size.md).
 - `onIterationFailure`: `fail_run` (default) stops the run at the first failed element. `skip` runs the rest and outputs `{ values, failures }`, each failure `{ index, item, code, message }`.
-- A skipped element does not fail the run or start `onFailure`: report the failed ids after the loop.
+- A skipped element does not fail the run or start `onFailure`: the loop's output lists it in `failures`. The run history keeps every node's output, so a node that only logs or sums up adds an action and nothing else.
 - Retries and timeouts belong to the body nodes, not the loop.
 - A plain `for` in a code node is right for pure data shaping. Use the loop when each element has a side effect, a retry, or a line worth keeping in the history.
-- Filter before the loop: drop every element the body would skip, because a skip still costs an action. Use a switch in the body only when a call there decides.
+- Filter before the loop: drop every element the body would skip, because a skip still costs an action. Use a switch in the body only when a call there decides, and join every case in a `core.merge`: the last node must run for each element.
 - Keep shared data out of the elements: the body reads it from its own node.
 
 ## core.wait

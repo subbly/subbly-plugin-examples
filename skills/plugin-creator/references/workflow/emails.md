@@ -1,8 +1,8 @@
 # Send an email
 
 1. **Choose the kind** of each send node by the kind rule below. Done when the user agrees with each kind. For a large marketing send, also tell the user about the daily limit (Many recipients, below) and offer to split the audience across days.
-2. **Get the data.** Read it from the trigger payload or a package node, such as `subbly.order.get` with `expand: ["customer"]`. For a list of recipients, shape the audience as Many recipients says. Done when every value the mail shows comes from `results`, or from `ctx.iter.value` in a loop.
-3. **Build the mail in a code node.** CEL has no HTML escape, so the code node writes the HTML. It returns `subject` and `html`. When the address can be missing, it also returns `to`, and it throws `TerminalError` with the order or customer id when there is no address. Done when the HTML meets every rule in The HTML below.
+2. **Get the data.** Read it from the trigger payload or a package node, such as `subbly.order.get` with `expand: ["customer"]`. For a list of recipients, shape the audience as Many recipients says. Done when every value the mail shows comes from `results`, or from `iter.value` in a loop.
+3. **Build the mail in a code node.** CEL has no HTML escape, so the code node writes the HTML. It returns `subject` and `html`. For a single recipient whose address can be missing, it also returns `to`, and it throws `TerminalError` with the order or customer id when there is no address. Done when the HTML meets every rule in The HTML below.
 4. **Add `core.email.send`** by The node below. Its fields read the code node's output, or `iter.value` in a loop. Done when the release check passes.
 5. **Test** in a test shop, by Test runs below. Done when the mail in the owner's inbox looks right.
 6. **Verify the mail**: links open in production, images render, and values are filled in.
@@ -13,7 +13,7 @@ Subbly's rule is stricter than CAN-SPAM. `transactional` is only for mail about 
 
 Marketing mail gets the consent and unsubscribe checks, an unsubscribe link, and one-click unsubscribe headers:
 
-- **Consent.** When the shop requires consent, Subbly skips customers without `marketingConsent`. Otherwise it sends to every address that has not unsubscribed. It reports each skip as `skipped_reason`.
+- **Consent.** When the shop requires consent (`marketingConsentRequired` in its settings), Subbly skips customers without `marketingConsent`. Otherwise it sends to every address that has not unsubscribed. It reports each skip as `skipped_reason`, and a skipped send still counts as an action.
 - **Unsubscribe.** One unsubscribe stops all marketing mail from the shop; transactional mail still goes out. Subbly checks again just before it sends, so a recipient who unsubscribes while the mail waits does not get it.
 
 ## The HTML
@@ -55,7 +55,7 @@ One node sends one mail from the shop's sender. It takes only `id`, `type`, and 
 
 ## Many recipients
 
-One code node before the loop builds the shared mail and the audience: only the customers asked for, each with only an address and HTML-escaped personal values. The `core.loop` body is only the send node, which adds those values in an expression: [core-nodes.md](core-nodes.md). Size it first: [size.md](size.md).
+One code node before the loop builds the shared mail and the audience: only the customers asked for, each with only an address and HTML-escaped personal values. Drop customers with no address. The `core.loop` body is only the send node, which adds those values in an expression: [core-nodes.md](core-nodes.md). Set `onIterationFailure` to `skip`, so one failed send does not stop the rest. Size it first: [size.md](size.md).
 
 All mail of the shop shares one daily limit, tests included. A large send can hold order mail too, and held mail expires unsent after 36 hours.
 
