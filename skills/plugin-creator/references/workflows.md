@@ -66,7 +66,7 @@ A plugin workflow uses only what the plugin itself ships.
 
 ## Fixtures
 
-`fixtures/<name>.json` is an object `{ "trigger": <payload>, "pins": {} }`. The trigger payload must match the trigger's shape. `pins` maps a node id to a fixed output for test runs.
+`fixtures/<name>.json` is an object `{ "trigger": <payload>, "pins": {} }`. The trigger payload must match the trigger's shape. `pins` maps a node id to a fixed output for test runs. A pinned node is not proven.
 
 ## Format references
 
@@ -80,6 +80,7 @@ Read the one your task needs. They are the builder's own workflow references, wi
 | A chat node's instruction and reply | [workflow/chat-nodes.md](workflow/chat-nodes.md) |
 | Code nodes | [workflow/code-nodes.md](workflow/code-nodes.md) |
 | CEL expressions | [workflow/cel.md](workflow/cel.md) |
+| Size of a workflow with a loop, a list, or more than one run a day | [workflow/size.md](workflow/size.md) |
 | Reading every page of a list | [workflow/pages.md](workflow/pages.md) |
 | Sending email | [workflow/emails.md](workflow/emails.md) |
 | State between runs | [workflow/memory.md](workflow/memory.md) |
@@ -100,6 +101,7 @@ The builder runs the same check on each workflow as when its own agent saves one
 ## What a project gets
 
 - At install, each project gets each workflow, switched off. The merchant turns it on in the install dialog or on the Workflows page.
+- In production, each node that succeeds costs the shop one action, per page of a list and per element of a loop. Loop, switch, merge, and wait nodes are free.
 - The agent can read and run a plugin workflow. It cannot edit one.
 - A new release moves each project to the new version of each workflow. An unchanged workflow is not touched. A changed one keeps its switch, its runs and its webhook address. A new one arrives switched off.
 - When a release drops a workflow, the project keeps the row and its runs, but nothing can start it.

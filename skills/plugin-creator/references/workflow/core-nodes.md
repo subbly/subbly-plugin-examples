@@ -37,11 +37,13 @@ The engine ships these nodes. Write them from this page. Each node takes `id`, `
 - `input.items`: the list.
 - `body`: the nodes and edges that run once per element. Its edges join body nodes only. A body expression reads the element as `iter.value` and its position as `iter.index`; a body code node reads `ctx.iter.value`.
 - The body ends in exactly one node, the one with no edge out. The loop's output is that node's output for each element, in order.
-- `concurrency`: 1 to 10 elements at once, 1 by default.
+- `concurrency`: 1 to 10 elements at once, 1 by default. Set it from the provider's rate limit: [size.md](size.md).
 - `onIterationFailure`: `fail_run` (default) stops the run at the first failed element. `skip` runs the rest and outputs `{ values, failures }`, each failure `{ index, item, code, message }`.
+- A skipped element does not fail the run or start `onFailure`: report the failed ids after the loop.
 - Retries and timeouts belong to the body nodes, not the loop.
-- In a loop body, `ctx.iter.value` is one element of `items`, as the code node gets it at run time.
 - A plain `for` in a code node is right for pure data shaping. Use the loop when each element has a side effect, a retry, or a line worth keeping in the history.
+- Filter before the loop: drop every element the body would skip, because a skip still costs an action. Use a switch in the body only when a call there decides.
+- Keep shared data out of the elements: the body reads it from its own node.
 
 ## core.wait
 

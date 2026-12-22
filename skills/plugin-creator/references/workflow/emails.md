@@ -5,6 +5,7 @@
 3. **Build the mail in a code node.** CEL has no HTML escape, so the code node writes the HTML. It returns `subject` and `html`. When the address can be missing, it also returns `to`, and it throws `TerminalError` with the order or customer id when there is no address. Done when the HTML meets every rule in The HTML below.
 4. **Add `core.email.send`** by The node below. Its fields read the code node's output, or `iter.value` in a loop. Done when the release check passes.
 5. **Test** in a test shop, by Test runs below. Done when the mail in the owner's inbox looks right.
+6. **Verify the mail**: links open in production, images render, and values are filled in.
 
 ## The kind
 
@@ -12,7 +13,7 @@ Subbly's rule is stricter than CAN-SPAM. `transactional` is only for mail about 
 
 Marketing mail gets the consent and unsubscribe checks, an unsubscribe link, and one-click unsubscribe headers:
 
-- **Consent.** When the shop requires consent, Subbly sends only to customers who opted in. Otherwise it sends to every address that has not unsubscribed. So choose the audience by the ask alone and let Subbly apply consent; it reports each skip as `skipped_reason`.
+- **Consent.** When the shop requires consent, Subbly skips customers without `marketingConsent`. Otherwise it sends to every address that has not unsubscribed. It reports each skip as `skipped_reason`.
 - **Unsubscribe.** One unsubscribe stops all marketing mail from the shop; transactional mail still goes out. Subbly checks again just before it sends, so a recipient who unsubscribes while the mail waits does not get it.
 
 ## The HTML
@@ -50,13 +51,13 @@ One node sends one mail from the shop's sender. It takes only `id`, `type`, and 
 - `input.replyTo`: optional, the address for replies.
 - Output: `{ sent, message_id, skipped_reason }`.
 - `sent: true` means Subbly accepted the mail, not that it was delivered. Subbly reports no bounce or delivery back.
-- `skipped_reason` is `no_consent` or `unsubscribed`. It is a normal result: the node is `ok` and the run continues. Branch on it with a `core.switch` case such as `has(results.send.skipped_reason)`.
+- `skipped_reason` is `no_consent` or `unsubscribed`. It is a normal result: the node succeeds and the run continues. Branch on it with a `core.switch` case such as `has(results.send.skipped_reason)`.
 
 ## Many recipients
 
-Put the code node and the send node in a `core.loop` body, one mail per iteration. Shape the audience in a code node before the loop, so `ctx.iter.value` has a type: [core-nodes.md](core-nodes.md).
+One code node before the loop builds the shared mail and the audience: only the customers asked for, each with only an address and HTML-escaped personal values. The `core.loop` body is only the send node, which adds those values in an expression: [core-nodes.md](core-nodes.md). Size it first: [size.md](size.md).
 
-Builder mail shares the shop's daily email limit with the shop's own order and account mail, test sends included. A large marketing loop can hold the shop's own mail, and a held mail expires unsent after 36 hours.
+All mail of the shop shares one daily limit, tests included. A large send can hold order mail too, and held mail expires unsent after 36 hours.
 
 ## Test runs
 

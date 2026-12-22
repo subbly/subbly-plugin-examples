@@ -15,7 +15,10 @@
 
 - `input.cron`: a 5-field cron, or a list of them, with ticks at least 5 minutes apart. The extensions `L`, `W`, `#`, and `?` fail the release check.
 - `input.timezone`: an IANA timezone, the shop's timezone by default.
-- Payload: `{ scheduled_at, fired_at, timezone, missed }`.
+- Prefer an event trigger; otherwise, pick the slowest schedule that does the job.
+- A scheduled sync reads only what changed since its last run: [memory.md](memory.md).
+- A cron has no year: start a one-off with a `core.switch` on the year of `scheduled_at`.
+- Payload: `{ scheduled_at, fired_at, timezone, missed }`, both times in UTC.
 - The first tick is the next occurrence after publish. A tick during a live run is skipped. Missed ticks collapse into one late tick, with `missed` counting them.
 
 ## core.webhook
@@ -30,6 +33,7 @@
   - `jwt`: a signed token in `in`. It must carry `exp`, and `claims` must match exactly.
   - Standard Webhooks, for a sender the user's own developer writes: `{ "signature": { "in": { "header": "webhook-signature", "prefix": "v1,", "separator": " " }, "values": { "id": { "header": "webhook-id" }, "timestamp": { "header": "webhook-timestamp" } }, "signs": "{id}.{timestamp}.{body}", "encoding": "base64" }, "key": { "credential": "orders_hook", "prefix": "whsec_", "encoding": "base64" } }`
 - `input.verification.key` says where the key is, never the value. In a plugin workflow it is `{ "env": "PLUGIN_<SLUG>__<KEY>" }`, one of the plugin's own fields, or a field of the plugin's own connector: `{ "credential": "<plugin-slug>__<server>", "field": "WEBHOOK_SECRET" }`. With hooks, it can be a key the workflow owns, `{ "credential": "sender_key" }` with no field: `subscribe` or `handshake` fills it with the secret the sender issues.
+- A webhook URL that a web page calls is public: check each id in its body against the shop before a write.
 
 ### Hooks
 
