@@ -84,6 +84,7 @@ Read the one your task needs. They are the builder's own workflow references, wi
 | Reading every page of a list | [workflow/pages.md](workflow/pages.md) |
 | Sending email | [workflow/emails.md](workflow/emails.md) |
 | State between runs | [workflow/memory.md](workflow/memory.md) |
+| Adversarial review of a workflow before its release | [workflow/adversarial-review.md](workflow/adversarial-review.md) |
 
 A package node or trigger, such as `subbly.order.get`, takes the input its package declares. The CLI reads them from the builder's catalog:
 
