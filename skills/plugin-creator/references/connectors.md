@@ -1,7 +1,6 @@
 # Connectors
 
 A connector is a remote MCP server in `mcp.json`, at the plugin root. The agent sees the connector as `<plugin-slug>__<server name>`, and calls each tool by the name the server gives it.
-
 ## mcp.json
 
 Follows [mcp.schema.json](https://agent-plugins.org/schemas/1.0.0/mcp.schema.json), with `$schema` fixed to that URL. The standard allows `stdio`, `sse` and `streamable-http`. The builder ships only `streamable-http` over `https://`. A server takes `type`, `url` and optional `headers`. Nothing else.
@@ -15,7 +14,7 @@ Follows [mcp.schema.json](https://agent-plugins.org/schemas/1.0.0/mcp.schema.jso
 }
 ```
 
-Name the server after the vendor, lowercase, starting with a letter. Never add the plugin slug: the builder prefixes `<slug>__` itself, and the linter warns if you do.
+Name the server after the vendor, lowercase, starting with a letter, with no `__` in it. Never add the plugin slug: the builder prefixes `<slug>__` itself, and the linter warns if you do.
 
 ## Authentication
 
