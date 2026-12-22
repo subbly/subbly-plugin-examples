@@ -7,7 +7,7 @@ Run it in a subagent, one per workflow. Its prompt names this page, the workflow
 Assume the workflow fails in production, and look for how. Use only the workflow's files and this skill. Do not search the web, change anything, start a run, or propose a fix.
 
 1. Read `workflow.json`, the code nodes, [workflows.md](../workflows.md), [workflow-json.md](workflow-json.md), [size.md](size.md), [memory.md](memory.md), and the page in this folder for each part it uses.
-2. Look for each problem below. Skip what `pnpm lint` checks. Done when each is found or ruled out.
+2. Look for any problem, and at least for each one below. Skip what `pnpm lint` checks. Done when each one below is found or ruled out.
    - Ask: it does something other than what the user asked for.
    - Recursion: a write starts this workflow again, directly or through another workflow.
    - Duplicates: a retry, a rerun, or the next run repeats a side effect.
