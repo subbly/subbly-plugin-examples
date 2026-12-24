@@ -26,4 +26,4 @@ Move logic that needs local variables or several steps into a code node: [code-n
 
 ## What fails where
 
-The release check reports a syntax error with its line and column, and checks each plain path, such as `results.customers[0].email`, against the node types: an unknown field, a wrong type, and a `null` the field does not take all fail. A computed expression, such as a ternary, a macro, or a function call, is checked for its paths only. At run time, an expression that fails, such as one that reads a missing key, fails the node with `expression`, and the message names the expression.
+The check reports a syntax error with its line and column, and checks each plain path, such as `results.customers[0].email`, against the node types: an unknown field, a wrong type, and a `null` the field does not take all fail. A computed expression, such as a ternary, a macro, or a function call, is checked for its paths only. At run time, an expression that fails, such as one that reads a missing key, fails the node with `expression`, and the message names the expression.

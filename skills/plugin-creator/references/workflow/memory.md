@@ -5,7 +5,7 @@ A run knows its trigger and the outputs of its own nodes. Four places outlive it
 - **The store.** `ctx.store.get | put | delete` in code nodes: string keys, JSON values, one store per workflow, shared by all its versions and runs.
 - **A chat's state directory.** A `core.chat.create` chat works in `workflow-data/<slug>/`: `MAP.md` holds its status and what the next run does, and `CONTEXT.md` holds stable facts.
 - **The shop.** A tag or a metadata field on the record a run touched is a marker that every run and every workflow can read.
-- **The project environment.** `ctx.env` is configuration, read-only: [Keys in workflows.md](../workflows.md#keys).
+- **The project environment.** `ctx.env` is configuration, read-only: [secrets.md](secrets.md).
 
 Module state resets on every call and `results` end with the run. Two workflows share state through the shop.
 

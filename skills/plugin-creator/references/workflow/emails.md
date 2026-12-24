@@ -1,11 +1,8 @@
 # Send an email
 
-1. **Choose the kind** of each send node by the kind rule below. Done when the user agrees with each kind. For a large marketing send, also tell the user about the daily limit (Many recipients, below) and offer to split the audience across days.
-2. **Get the data.** Read it from the trigger payload or a package node, such as `subbly.order.get` with `expand: ["customer"]`. For a list of recipients, shape the audience as Many recipients says. Done when every value the mail shows comes from `results`, or from `iter.value` in a loop.
-3. **Build the mail in a code node.** CEL has no HTML escape, so the code node writes the HTML. It returns `subject` and `html`. For a single recipient whose address can be missing, it also returns `to`, and it throws `TerminalError` with the order or customer id when there is no address. Done when the HTML meets every rule in The HTML below.
-4. **Add `core.email.send`** by The node below. Its fields read the code node's output, or `iter.value` in a loop. Done when the release check passes.
-5. **Test** in a test shop, by Test runs below. Done when the mail in the owner's inbox looks right.
-6. **Verify the mail**: links open in production, images render, and values are filled in.
+A good workflow mail reaches the people the user meant, once, with real values in it, and with the consent its kind needs. A code node builds the subject and the HTML from `results`, because CEL has no HTML escape, and `core.email.send` sends it. The data comes from the trigger payload or a package node, such as `subbly.order.get` with `expand: ["customer"]`. When a single recipient's address can be missing, the code node returns `to` as well, and throws `TerminalError` with the order or customer id when there is none.
+
+After a test, look at the mail itself: links open in production, images render, and values are filled in.
 
 ## The kind
 
@@ -44,7 +41,7 @@ A page that takes `{{ unsubscribe_token }}`:
 
 One node sends one mail from the shop's sender. It takes only `id`, `type`, and `input`; its retries are fixed, 12 (2 in a test run) with a 30 s timeout.
 
-- `input.kind`: `transactional` or `marketing`, by The kind above.
+- `input.kind`: `transactional` or `marketing`, see The kind.
 - `input.to`: one address.
 - `input.subject`: one line.
 - `input.html`: the whole body, at most 1,000,000 bytes.
@@ -55,12 +52,12 @@ One node sends one mail from the shop's sender. It takes only `id`, `type`, and 
 
 ## Many recipients
 
-One code node before the loop builds the shared mail and the audience: only the customers asked for, each with only an address and HTML-escaped personal values. Drop customers with no address. The `core.loop` body is only the send node, which adds those values in an expression: [core-nodes.md](core-nodes.md). Set `onIterationFailure` to `skip`, so one failed send does not stop the rest. Size it first: [size.md](size.md).
+One code node before the loop builds the shared mail and the audience: only the customers asked for, each with only an address and HTML-escaped personal values. Drop customers with no address. The `core.loop` body is only the send node, which adds those values in an expression: [core-nodes.md](core-nodes.md). Set `onIterationFailure` to `skip`, so one failed send does not stop the rest. Count the audience first ([limits.md](limits.md)); for a large marketing send, tell the user about the daily limit and offer to split the audience across days.
 
 All mail of the shop shares one daily limit, tests included. A large send can hold order mail too, and held mail expires unsent after 36 hours.
 
 ## Test runs
 
-A test run sends each send node's mail to the shop owner, once per node per run, whatever `to` says. Later loop iterations get the same `message_id` and `sent: true`, and send nothing. A test send skips the consent and unsubscribe checks, so it never returns `skipped_reason`.
+A test run sends each send node's mail to the shop owner, once per node per run, whatever `to` says. Later loop iterations get the same `message_id` and `sent: true`, and send nothing. A test send skips the consent and unsubscribe checks, so it returns no `skipped_reason`.
 
 The nodes after the send node still run once per element, and their writes are real. So pin the list node in the fixture to one record.
