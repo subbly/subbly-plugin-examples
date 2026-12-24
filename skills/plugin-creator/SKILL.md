@@ -72,6 +72,8 @@ Pick the type by the job.
 
 **Connector** brings a remote MCP server the agent sees as tools, with an API key or OAuth.
 
+**Generated secret** is a variable the builder fills with a random value at install, declared in `secrets`. Use it for a value nobody should type, such as a session signing secret.
+
 **Config field** collects a per-shop value at install, such as a key, a URL or a toggle, and hands it to the project as an environment variable. The variable name lands in the project's git-committed `example.env`.
 
 | Type | Reference |
@@ -83,7 +85,7 @@ Pick the type by the job.
 | Script | [scripts.md](references/scripts.md) |
 | Workflow | [workflows.md](references/workflows.md) |
 | Connector | [connectors.md](references/connectors.md) |
-| Config field | [config-fields.md](references/config-fields.md) |
+| Config field, generated secret | [config-fields.md](references/config-fields.md) |
 | Any rename | [names-and-collisions.md](references/names-and-collisions.md) |
 
 ## The manifest

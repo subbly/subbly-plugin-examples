@@ -30,6 +30,16 @@ Each variable name lands in the project's git-committed `example.env`. The name 
 - The builder copies `KEY` unchanged. It does not upper-case it. A lowercase key fails the release.
 - `PLUGIN_` and `NEXT_PUBLIC_PLUGIN_` are reserved. A user cannot create, rename or delete a project variable with either prefix.
 
+## Generated secrets
+
+A value nobody should type, such as a signing secret, goes in `secrets`, beside `fields`:
+
+```json
+"secrets": { "BETTER_AUTH_SECRET": { "generator": "secret" } }
+```
+
+The builder fills it with a random value when it is missing or empty, and never replaces one. The project gets this exact name, with no plugin prefix, so two plugins can share one secret. `secret` is the only generator.
+
 ## Interpolation
 
 Only uppercase `${NAME}` expands. It expands in `mcp.json` header values only, never in the URL. `NAME` must be a declared field key, or the release fails.
