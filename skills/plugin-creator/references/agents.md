@@ -20,7 +20,7 @@ The `tools` frontmatter key accepts only the names below. Any other name fails t
 - `web_search` searches the web and returns result links with snippets
 - `web_fetch` gets a public web page
 - `skill` loads one of your skills
-- `tool_run` calls a connector tool
+- `tool_run` runs a script that calls connector tools, and `read_file`, `write_file`, `edit_file` and `execute_command` when the agent has them
 - `tool_search` finds a connector tool by words or a regexp
 - `tool_describe` reads the input and output shapes of a connector tool
 - `apply_to_preview` pushes changes into the live preview

@@ -12,7 +12,7 @@ Names are case-sensitive: `my_skill`, `my-skill`, `Deploy` and `deploy` are four
 
 ## Traps
 
-**1. Connector names get the plugin prefix.** The builder addresses each connector as `<plugin-slug>__<name>`, with slug hyphens turned into underscores. Plugin `alpha` with server `api` is `alpha__api`. Your slug is unique across all marketplaces, so the address is unique. Clashes with other plugins cannot occur. Write the bare name: the builder adds the prefix, so a written one appears twice, and the linter warns. Use the vendor name (`stripe`, `contentful`) and its official URL.
+**1. Connector names get the plugin prefix.** The builder addresses each connector as `<plugin-slug>__<name>`, with slug hyphens turned into underscores. Plugin `alpha` with server `api` is `alpha__api`, and a script calls its tool `list` as `subbly.alpha__api__list(input)`. A server name cannot hold `__`, because it separates the parts. Your slug is unique across all marketplaces, so the address is unique. Clashes with other plugins cannot occur. Write the bare name: the builder adds the prefix, so a written one appears twice, and the linter warns. Use the vendor name (`stripe`, `contentful`) and its official URL.
 
 **2. A connector rename between versions destroys its credentials.** The builder removes the old connector and its stored OAuth credentials. Each user on that plugin must connect again.
 

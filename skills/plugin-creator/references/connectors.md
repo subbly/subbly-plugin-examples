@@ -15,7 +15,7 @@ Follows [mcp.schema.json](https://agent-plugins.org/schemas/1.0.0/mcp.schema.jso
 }
 ```
 
-Name the server after the vendor, lowercase, starting with a letter. Never add the plugin slug: the builder prefixes `<slug>__` itself, and the linter warns if you do.
+Name the server after the vendor, lowercase, starting with a letter, with no `__` in it. Never add the plugin slug: the builder prefixes `<slug>__` itself, and the linter warns if you do.
 
 ## Authentication
 
